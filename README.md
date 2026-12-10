@@ -1,32 +1,32 @@
-# Data Cleaning and Reporting Automation — Output Package
+# Data Cleaning and Reporting Automation
 
-![data_cleaning_reporting_automation project overview](https://raw.githubusercontent.com/chaituuu007/data_cleaning_reporting_automation/main/assets/project-overview.svg)
-This repository currently contains a packaged set of data-cleaning and reporting deliverables. It does **not** include the Python/Java source code needed to reproduce the processing steps.
+![Project overview](https://raw.githubusercontent.com/chaituuu007/data_cleaning_reporting_automation/main/assets/project-overview.svg)
 
-## Included files
+A packaged set of data-cleaning and reporting deliverables. This repository contains the generated output workbooks and report image; it does not currently include the original scripts or notebook used to produce them.
 
-The archive `Data_Cleaning_Reporting_Automation.zip.zip` contains:
+## Included deliverables
+
+Download **[Data_Cleaning_Reporting_Automation.zip](Data_Cleaning_Reporting_Automation.zip)**. The archive contains:
 
 - `raw_data.xlsx` — input workbook
 - `cleaned_data.xlsx` — cleaned workbook
 - `summary_report.xlsx` — summary workbook
-- `department_report.png` — report image
+- `department_report.png` — department report image
 
-The archive is a valid ZIP file. Its filename has a duplicated `.zip` suffix; you can rename it locally to `Data_Cleaning_Reporting_Automation.zip` after downloading if your archive utility has trouble recognizing it.
+## How to inspect
 
-## How to inspect the deliverables
+1. Download and extract the ZIP archive.
+2. Open the Excel workbooks in Microsoft Excel or LibreOffice Calc.
+3. Review the department report image.
 
-1. Download the archive from this repository.
-2. Extract it with 7-Zip, WinRAR, or your operating system's archive utility.
-3. Open the three Excel workbooks in Microsoft Excel or LibreOffice Calc.
-4. Review the department report image.
+## Validation
 
-## Validation status
+GitHub Actions checks ZIP integrity, verifies that all expected deliverables are present, opens each Excel workbook to confirm it is readable, and checks the PNG file signature.
 
-GitHub Actions checks the archive's integrity, confirms that the expected files exist, opens the Excel workbooks to verify that they are readable, and checks the PNG file signature.
+## Reproducibility
 
-**Runtime limitation:** The repository does not contain source scripts or a documented execution environment. Therefore, the original data-cleaning/report-generation process cannot currently be rerun from this repository. Add the source notebook or scripts and dependency list to make the project reproducible.
+The repository currently contains output files only. The original cleaning and report-generation process cannot be rerun from this repository until the source notebook or scripts, input data, and dependency list are added. No reproducibility claim is made for the packaged outputs.
 
-## Suggested improvement
+## Suggested next step
 
-Include the original input dataset, cleaning code, reporting code, and a short explanation of the transformations and business metrics. Do not describe the outputs as reproducible until those source steps are included.
+Add the original Python notebook or scripts and a concise explanation of the cleaning rules, transformations, and business metrics to make the project fully reproducible.

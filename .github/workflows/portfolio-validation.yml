@@ -1,8 +1,10 @@
 name: Data package validation
+
 on:
   push:
   pull_request:
   workflow_dispatch:
+
 jobs:
   validate-package:
     runs-on: ubuntu-latest
@@ -11,27 +13,41 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install openpyxl
-      - name: Check archive and report files
+      - name: Install validation dependency
+        run: python -m pip install openpyxl
+      - name: Validate packaged Excel and image deliverables
         run: |
           python - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
           from openpyxl import load_workbook
-          archive = Path("Data_Cleaning_Reporting_Automation.zip.zip")
-          expected = {"raw_data.xlsx", "cleaned_data.xlsx", "summary_report.xlsx", "department_report.png"}
+
+          archive = Path("Data_Cleaning_Reporting_Automation.zip")
+          expected = {
+              "raw_data.xlsx",
+              "cleaned_data.xlsx",
+              "summary_report.xlsx",
+              "department_report.png",
+          }
+
+          assert archive.is_file(), f"Missing archive: {archive}"
           with ZipFile(archive) as z:
               bad = z.testzip()
               assert bad is None, f"Corrupt archive member: {bad}"
               names = set(z.namelist())
-              assert expected.issubset(names), f"Missing archive files: {expected - names}"
-              for name in ("raw_data.xlsx", "cleaned_data.xlsx", "summary_report.xlsx"):
-                  out = Path("/tmp") / name
-                  out.write_bytes(z.read(name))
-                  wb = load_workbook(out, read_only=True, data_only=True)
-                  assert wb.sheetnames, f"No worksheets in {name}"
-                  print(f"{name}: readable; sheets={wb.sheetnames}")
+              missing = expected - names
+              assert not missing, f"Missing archive files: {missing}"
+
+              for name in sorted(expected - {"department_report.png"}):
+                  output = Path("/tmp") / name
+                  output.write_bytes(z.read(name))
+                  workbook = load_workbook(output, read_only=True, data_only=True)
+                  assert workbook.sheetnames, f"No worksheets in {name}"
+                  print(f"{name}: readable; sheets={workbook.sheetnames}")
+
               png = z.read("department_report.png")
-              assert png[:8] == bytes([137, 80, 78, 71, 13, 10, 26, 10]), "Invalid PNG signature"
-          print("Archive and all expected report artifacts validated.")
+              signature = bytes([137, 80, 78, 71, 13, 10, 26, 10])
+              assert png.startswith(signature), "Invalid PNG signature"
+
+          print("Archive integrity and all expected deliverables validated.")
           PY
