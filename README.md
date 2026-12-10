@@ -5,6 +5,11 @@
   <img src="assets/project-overview.svg" alt="data_cleaning_reporting_automation project overview" width="100%">
 </p>
 
+
+<p align="center">
+  <img src="assets/project-overview.svg" alt="data_cleaning_reporting_automation project overview" width="100%">
+</p>
+
 This repository currently contains a packaged set of data-cleaning and reporting deliverables. It does **not** include the Python/Java source code needed to reproduce the processing steps.
 
 ## Included files
