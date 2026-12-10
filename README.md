@@ -1,35 +1,43 @@
 # CloudSim Priority Scheduling Simulation
 
-## Aim
-Simulate a cloud environment using CloudSim and implement a custom
-Priority Scheduling algorithm.
+A Java-based cloud computing lab project demonstrating priority-based scheduling of CloudSim cloudlets.
+
+> Note: The repository name is historical; the files currently describe a CloudSim priority-scheduling experiment, not a Python data-cleaning automation project.
+
+## Objective
+
+Simulate task scheduling in a cloud environment and observe how cloudlets are ordered according to priority.
 
 ## Requirements
 
-- Java JDK 8+
-- Eclipse IDE
-- CloudSim 3.0.3
+- Java JDK 8 or later
+- Eclipse IDE (or another Java IDE)
+- CloudSim 3.0.3 library
 
-## Steps
+## Run the experiment
 
-1. Import project into Eclipse.
-2. Add CloudSim JAR to Build Path.
-3. Run PrioritySchedulingExample.java.
-4. Observe cloudlet execution order.
+1. Download or clone this repository.
+2. Extract the supplied archive if you are using the packaged project.
+3. Import the Java project into Eclipse.
+4. Add the CloudSim library JARs to the project build path.
+5. Run `PrioritySchedulingExample.java`.
+6. Review the cloudlet execution order in the console.
 
-## Scheduling Policy
+The archive currently has the filename `Data_Cleaning_Reporting_Automation.zip.zip`; its extension is duplicated, so rename it locally to `Data_Cleaning_Reporting_Automation.zip` if your archive utility does not recognize it.
 
-Priority Scheduling:
-- Higher Cloudlet ID = Higher Priority
-- Tasks are sorted before submission to the broker.
+## Scheduling logic
 
-## Sample Output
+The documented policy assigns higher priority to a higher Cloudlet ID and sorts tasks before submitting them to the broker.
 
-========== OUTPUT ==========
-Cloudlet ID: 4
-Cloudlet ID: 3
-Cloudlet ID: 2
-Cloudlet ID: 1
-Cloudlet ID: 0
+## Example output
 
-Priority Scheduling Simulation Completed
+The README's recorded sample output lists cloudlet IDs in descending order: 4, 3, 2, 1, 0. Your output may vary if the source configuration is changed.
+
+## Learning outcomes
+
+- Introduction to cloud simulation with CloudSim
+- Cloudlet and broker concepts
+- Priority-based task ordering
+- Running and observing Java cloud experiments
+
+This is an academic demonstration, not a production cloud scheduler.
