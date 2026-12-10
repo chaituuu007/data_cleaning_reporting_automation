@@ -1,16 +1,37 @@
-name: CloudSim archive validation
+name: Data package validation
 on:
   push:
   pull_request:
   workflow_dispatch:
 jobs:
-  validate-archive:
+  validate-package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate archive integrity and Java sources
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install openpyxl
+      - name: Check archive and report files
         run: |
-          sudo apt-get update
-          sudo apt-get install -y unzip
-          unzip -t Data_Cleaning_Reporting_Automation.zip.zip
-          unzip -Z1 Data_Cleaning_Reporting_Automation.zip.zip | grep -E '\.java$'
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from openpyxl import load_workbook
+          archive = Path("Data_Cleaning_Reporting_Automation.zip.zip")
+          expected = {"raw_data.xlsx", "cleaned_data.xlsx", "summary_report.xlsx", "department_report.png"}
+          with ZipFile(archive) as z:
+              bad = z.testzip()
+              assert bad is None, f"Corrupt archive member: {bad}"
+              names = set(z.namelist())
+              assert expected.issubset(names), f"Missing archive files: {expected - names}"
+              for name in ("raw_data.xlsx", "cleaned_data.xlsx", "summary_report.xlsx"):
+                  out = Path("/tmp") / name
+                  out.write_bytes(z.read(name))
+                  wb = load_workbook(out, read_only=True, data_only=True)
+                  assert wb.sheetnames, f"No worksheets in {name}"
+                  print(f"{name}: readable; sheets={wb.sheetnames}")
+              png = z.read("department_report.png")
+              assert png.startswith(b"\\x89PNG\\r\\n\\x1a\\n"), "Invalid PNG signature"
+          print("Archive and all expected report artifacts validated.")
+          PY
