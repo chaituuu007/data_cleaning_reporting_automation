@@ -1,43 +1,31 @@
-# CloudSim Priority Scheduling Simulation
+# Data Cleaning and Reporting Automation — Output Package
 
-A Java-based cloud computing lab project demonstrating priority-based scheduling of CloudSim cloudlets.
+This repository currently contains a packaged set of data-cleaning and reporting deliverables. It does **not** include the Python/Java source code needed to reproduce the processing steps.
 
-> Note: The repository name is historical; the files currently describe a CloudSim priority-scheduling experiment, not a Python data-cleaning automation project.
+## Included files
 
-## Objective
+The archive `Data_Cleaning_Reporting_Automation.zip.zip` contains:
 
-Simulate task scheduling in a cloud environment and observe how cloudlets are ordered according to priority.
+- `raw_data.xlsx` — input workbook
+- `cleaned_data.xlsx` — cleaned workbook
+- `summary_report.xlsx` — summary workbook
+- `department_report.png` — report image
 
-## Requirements
+The archive is a valid ZIP file. Its filename has a duplicated `.zip` suffix; you can rename it locally to `Data_Cleaning_Reporting_Automation.zip` after downloading if your archive utility has trouble recognizing it.
 
-- Java JDK 8 or later
-- Eclipse IDE (or another Java IDE)
-- CloudSim 3.0.3 library
+## How to inspect the deliverables
 
-## Run the experiment
+1. Download the archive from this repository.
+2. Extract it with 7-Zip, WinRAR, or your operating system's archive utility.
+3. Open the three Excel workbooks in Microsoft Excel or LibreOffice Calc.
+4. Review the department report image.
 
-1. Download or clone this repository.
-2. Extract the supplied archive if you are using the packaged project.
-3. Import the Java project into Eclipse.
-4. Add the CloudSim library JARs to the project build path.
-5. Run `PrioritySchedulingExample.java`.
-6. Review the cloudlet execution order in the console.
+## Validation status
 
-The archive currently has the filename `Data_Cleaning_Reporting_Automation.zip.zip`; its extension is duplicated, so rename it locally to `Data_Cleaning_Reporting_Automation.zip` if your archive utility does not recognize it.
+GitHub Actions checks the archive's integrity, confirms that the expected files exist, opens the Excel workbooks to verify that they are readable, and checks the PNG file signature.
 
-## Scheduling logic
+**Runtime limitation:** The repository does not contain source scripts or a documented execution environment. Therefore, the original data-cleaning/report-generation process cannot currently be rerun from this repository. Add the source notebook or scripts and dependency list to make the project reproducible.
 
-The documented policy assigns higher priority to a higher Cloudlet ID and sorts tasks before submitting them to the broker.
+## Suggested improvement
 
-## Example output
-
-The README's recorded sample output lists cloudlet IDs in descending order: 4, 3, 2, 1, 0. Your output may vary if the source configuration is changed.
-
-## Learning outcomes
-
-- Introduction to cloud simulation with CloudSim
-- Cloudlet and broker concepts
-- Priority-based task ordering
-- Running and observing Java cloud experiments
-
-This is an academic demonstration, not a production cloud scheduler.
+Include the original input dataset, cleaning code, reporting code, and a short explanation of the transformations and business metrics. Do not describe the outputs as reproducible until those source steps are included.
