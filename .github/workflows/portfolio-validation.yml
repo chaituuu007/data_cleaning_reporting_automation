@@ -32,6 +32,6 @@ jobs:
                   assert wb.sheetnames, f"No worksheets in {name}"
                   print(f"{name}: readable; sheets={wb.sheetnames}")
               png = z.read("department_report.png")
-              assert png.startswith(b"\\x89PNG\\r\\n\\x1a\\n"), "Invalid PNG signature"
+              assert png[:8] == bytes([137, 80, 78, 71, 13, 10, 26, 10]), "Invalid PNG signature"
           print("Archive and all expected report artifacts validated.")
           PY
